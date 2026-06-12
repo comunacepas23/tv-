@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha TV Portátil Virtual</title>
+    <style>
+        /* TUDO JUNTO: O ESTILO DA SUA TV */
+        body {
+            background-color: #111 !important;
+            color: #fff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #00d4ff;
+        }
+        .TvContainer {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .TelaTV {
+            width: 100%;
+            height: 450px;
+            background-color: #000;
+            border: 4px solid #333;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(0, 212, 255, 0.2);
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .ControleRemoto {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .BotaoCanal {
+            background-color: #222;
+            color: #fff;
+            border: 2px solid #00d4ff;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .BotaoCanal:hover {
+            background-color: #00d4ff;
+            color: #000;
+            font-weight: bold;
+        }
+        .BotaoSBT {
+            border-color: #ffcc00;
+        }
+        .BotaoSBT:hover {
+            background-color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📺 Minha TV Virtual</h1>
+    <p>Escolha um canal no controle remoto abaixo:</p>
+
+    <div class="TvContainer">
+        <div class="TelaTV">
+            <!-- Um vídeo bem leve do YouTube que funciona em qualquer lugar para começar -->
+            <iframe id="playerPrincipal" src="https://youtube.com" allowfullscreen></iframe>
+        </div>
+
+        <div class="ControleRemoto">
+            <button class="BotaoCanal" onclick="mudarCanal('https://youtube.com')">🔴 YouTube Desenhos</button>
+            <button class="BotaoCanal" onclick="mudarCanal('https://youtube.com')">🎵 Música Lo-Fi</button>
+            <button class="BotaoCanal" onclick="mudarCanal('https://pluto.tv')">🎬 Pluto TV Filmes</button>
+            <button class="BotaoCanal" onclick="mudarCanal('https://pluto.tv')">⛩️ Pluto TV Anime</button>
+            <button class="BotaoCanal BotaoSBT" onclick="abrirSBT()">🟡 Ir para o +SBT</button>
+        </div>
+    </div>
+
+    <script>
+        /* TUDO JUNTO: O MOTORZINHO DA TV */
+        function mudarCanal(linkDoVideo) {
+            document.getElementById('playerPrincipal').src = linkDoVideo;
+        }
+
+        function abrirSBT() {
+            window.open('https://sbt.com.br', '_blank');
+        }
+    </script>
+
+</body>
+</html>
